@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=230&section=header&text=ZONE-BASED%20FIREWALL&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=ROUTER--ON--A--STICK%20%C2%B7%20DMZ%20%C2%B7%20GUEST%20ISOLATION%20%C2%B7%20DROP%20COUNTERS&descSize=20&descAlignY=60" width="100%" alt="banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=230&section=header&text=ZONE-BASED%20FIREWALL&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=ROUTER-ON-A-STICK%20%C2%B7%20DMZ%20%C2%B7%20GUEST%20ISOLATION%20%C2%B7%20DROP%20COUNTERS&descSize=20&descAlignY=60" width="100%" alt="banner"/>
 
 ![Platform](https://img.shields.io/badge/Platform-Cisco%20Modeling%20Labs-0A66C2?style=for-the-badge)
 ![Firewall](https://img.shields.io/badge/Firewall-Zone--Based%20Inspect-D73A49?style=for-the-badge)
