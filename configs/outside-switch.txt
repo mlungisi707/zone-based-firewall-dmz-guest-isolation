@@ -1,0 +1,15 @@
+! ============================================================
+! Outside-Switch  (iol-l2)  - plain Layer 2 switch for the Outside network
+! No VLANs and no trunk: all ports stay in the default VLAN 1.
+! ============================================================
+
+enable
+configure terminal
+hostname Outside-Switch
+end
+write memory
+
+! Ports in use:
+!   Ethernet0/0  to ZBF-Edge-FW G0/0
+!   Ethernet0/1  to Internet-Sim (ens2)
+!   Ethernet0/2  to External-Attacker

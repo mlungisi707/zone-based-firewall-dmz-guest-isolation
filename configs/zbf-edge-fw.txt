@@ -1,0 +1,138 @@
+! ============================================================
+! ZBF-Edge-FW  (IOSv)  - zone-based firewall, router-on-a-stick
+! Commands in the order they were typed, grouped by stage.
+! ============================================================
+
+! ---------- Stage 1: base network (no firewall) ----------
+enable
+configure terminal
+hostname ZBF-Edge-FW
+interface GigabitEthernet0/0
+ ip address 203.0.113.1 255.255.255.0
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ no shutdown
+exit
+interface GigabitEthernet0/1.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+exit
+interface GigabitEthernet0/1.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+exit
+interface GigabitEthernet0/1.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+end
+write memory
+
+! ---------- Stage 2: zones and zone membership (default deny) ----------
+configure terminal
+zone security INSIDE
+zone security DMZ
+zone security GUEST
+zone security OUTSIDE
+exit
+interface GigabitEthernet0/1.10
+ zone-member security INSIDE
+exit
+interface GigabitEthernet0/1.20
+ zone-member security DMZ
+exit
+interface GigabitEthernet0/1.30
+ zone-member security GUEST
+exit
+interface GigabitEthernet0/0
+ zone-member security OUTSIDE
+end
+write memory
+
+! ---------- Stage 3: policies for Staff and Guest ----------
+configure terminal
+class-map type inspect match-any ICMP-AND-WEB
+ match protocol icmp
+ match protocol http
+ match protocol https
+exit
+class-map type inspect match-any WEB-TRAFFIC
+ match protocol http
+ match protocol https
+exit
+policy-map type inspect INSIDE-TO-OUTSIDE-POLICY
+ class type inspect ICMP-AND-WEB
+  inspect
+ exit
+ class class-default
+  drop
+ exit
+exit
+policy-map type inspect INSIDE-TO-DMZ-POLICY
+ class type inspect WEB-TRAFFIC
+  inspect
+ exit
+ class class-default
+  drop
+ exit
+exit
+policy-map type inspect GUEST-TO-OUTSIDE-POLICY
+ class type inspect WEB-TRAFFIC
+  inspect
+ exit
+ class class-default
+  drop
+ exit
+exit
+zone-pair security IN-TO-OUT-ZP source INSIDE destination OUTSIDE
+ service-policy type inspect INSIDE-TO-OUTSIDE-POLICY
+exit
+zone-pair security IN-TO-DMZ-ZP source INSIDE destination DMZ
+ service-policy type inspect INSIDE-TO-DMZ-POLICY
+exit
+zone-pair security GUEST-TO-OUT-ZP source GUEST destination OUTSIDE
+ service-policy type inspect GUEST-TO-OUTSIDE-POLICY
+end
+write memory
+
+! NOTE: a first long paste created IN-TO-OUT-ZP with the wrong zones
+! (INSIDE to DMZ). The router refused to change the zones while a policy
+! was attached ("Please remove the service-policy on the zone-pair first").
+! Fix used: no zone-pair security IN-TO-OUT-ZP, then create it again.
+! Paste long blocks in smaller chunks.
+
+! ---------- Stage 4: Outside to DMZ (web only) ----------
+configure terminal
+policy-map type inspect OUTSIDE-TO-DMZ-POLICY
+ class type inspect WEB-TRAFFIC
+  inspect
+ exit
+ class class-default
+  drop
+ exit
+exit
+zone-pair security OUT-TO-DMZ-ZP source OUTSIDE destination DMZ
+ service-policy type inspect OUTSIDE-TO-DMZ-POLICY
+end
+write memory
+
+! ---------- Stage 5: failure test (remove and restore a policy) ----------
+configure terminal
+zone-pair security IN-TO-DMZ-ZP source INSIDE destination DMZ
+ no service-policy type inspect INSIDE-TO-DMZ-POLICY
+end
+! ... Staff web request to the DMZ times out ...
+configure terminal
+zone-pair security IN-TO-DMZ-ZP
+ service-policy type inspect INSIDE-TO-DMZ-POLICY
+end
+write memory
+
+! ---------- Verification commands ----------
+show ip interface brief | exclude unassigned
+show zone security
+show zone-pair security
+terminal length 0
+terminal width 200
+show policy-map type inspect zone-pair OUT-TO-DMZ-ZP | include Zone-pair|Class-map|Match|Drop|Inspect|packets
+show policy-map type inspect zone-pair IN-TO-OUT-ZP sessions

@@ -1,0 +1,55 @@
+! ============================================================
+! Core-Switch  (iol-l2)  - VLANs, trunk to the firewall, access ports
+! ============================================================
+
+enable
+configure terminal
+hostname Core-Switch
+
+! ---------- VLANs ----------
+vlan 10
+ name STAFF
+vlan 20
+ name DMZ
+vlan 30
+ name GUEST
+exit
+
+! ---------- Trunk to ZBF-Edge-FW G0/1 ----------
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ no shutdown
+exit
+
+! NOTE: on iol-l2, "switchport mode trunk" is rejected while the encapsulation
+! is Auto ("Command rejected: An interface whose trunk encapsulation is Auto
+! can not be configured to trunk mode"). Set the encapsulation first.
+
+! ---------- Access ports ----------
+interface Ethernet0/1
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+exit
+interface Ethernet0/2
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+exit
+interface Ethernet0/3
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+exit
+interface Ethernet1/0
+ switchport mode access
+ switchport access vlan 30
+ no shutdown
+end
+write memory
+
+! ---------- Verification commands ----------
+show vlan brief
+show interfaces trunk
