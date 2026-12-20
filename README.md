@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=230&section=header&text=ZONE-BASED%20FIREWALL&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=ROUTER-ON-A-STICK%20%C2%B7%20DMZ%20%C2%B7%20GUEST%20ISOLATION%20%C2%B7%20DROP%20COUNTERS&descSize=20&descAlignY=60" width="100%" alt="banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:B45309,100:3B1D0A&height=230&section=header&text=ZONE-BASED%20FIREWALL&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=ROUTER-ON-A-STICK%20%C2%B7%20DMZ%20%C2%B7%20GUEST%20ISOLATION%20%C2%B7%20DROP%20COUNTERS&descSize=20&descAlignY=60" width="100%" alt="banner"/>
 
 ![Platform](https://img.shields.io/badge/Platform-Cisco%20Modeling%20Labs-0A66C2?style=for-the-badge)
 ![Firewall](https://img.shields.io/badge/Firewall-Zone--Based%20Inspect-D73A49?style=for-the-badge)
@@ -12,20 +12,6 @@
 **A Cisco IOS zone-based firewall that protects Staff, DMZ and Guest zones from the Outside, with every allowed flow and every blocked flow backed by a screenshot.**
 
 </div>
-
----
-
-## 📑 Contents
-
-1. [Network design](#s01)
-2. [Foundation: VLANs, trunk and router](#s02)
-3. [Security zones and default deny](#s03)
-4. [Policies for Staff and Guest](#s04)
-5. [Outside to DMZ and the attacker test](#s05)
-6. [Failure tests and counters](#s06)
-7. [Troubleshooting matrix](#s07)
-8. [Design decisions and notes](#s08)
-9. [Repository structure](#s09)
 
 ---
 
@@ -42,8 +28,6 @@
 | Counters | Matched classes and dropped packets on the router | Fig 18, 19 |
 
 ---
-
-<a id="s01"></a>
 
 ## 🧭 01 · Network design
 
@@ -96,8 +80,6 @@
 
 ---
 
-<a id="s02"></a>
-
 ## 🧱 02 · Foundation: VLANs, trunk and router
 
 ![Section](https://img.shields.io/badge/VLANs%20%C2%B7%20802.1Q%20Trunk%20%C2%B7%20Sub--interfaces-0E8A6D?style=for-the-badge)
@@ -132,8 +114,6 @@
 <p align="center"><em>Figure 06 · <strong>Before</strong> · External-Attacker reaches Staff-PC-1 (192.168.10.11) and the DMZ server (192.168.20.10). This is the exposure the firewall must remove.</em></p>
 
 ---
-
-<a id="s03"></a>
 
 ## 🚧 03 · Security zones and default deny
 
@@ -182,8 +162,6 @@ interface GigabitEthernet0/0
 <p align="center"><em>Figure 10 · <strong>Before the policies</strong> · Staff-PC-2 web requests to the DMZ server and to Internet-Sim both time out. The web servers are running, so the firewall is the cause.</em></p>
 
 ---
-
-<a id="s04"></a>
 
 ## 🔎 04 · Policies for Staff and Guest
 
@@ -238,7 +216,7 @@ zone-pair security GUEST-TO-OUT-ZP source GUEST destination OUTSIDE
 </p>
 <p align="center"><em>Figure 12 · <strong>After</strong> · Staff-PC-2 loads both web pages (Internet-Sim and DMZ-Web-Server), pings Internet-Sim successfully, and gets 100% loss when it pings the DMZ server. Staff is web only to the DMZ. Compare with Figure 10.</em></p>
 
-### Before and after: Guest
+### Guest policy
 
 <p align="center">
   <img src="images/13-guest-web-only.png" alt="Guest-PC-1 loads Internet-Sim only" width="95%">
@@ -246,8 +224,6 @@ zone-pair security GUEST-TO-OUT-ZP source GUEST destination OUTSIDE
 <p align="center"><em>Figure 13 · Guest-PC-1 loads the Internet-Sim page. The DMZ web request times out, and pings to Internet-Sim and to Staff-PC-1 show 100% loss. A guest gets web access to the Outside and nothing else.</em></p>
 
 ---
-
-<a id="s05"></a>
 
 ## 🛡️ 05 · Outside to DMZ and the attacker test
 
@@ -278,8 +254,6 @@ zone-pair security OUT-TO-DMZ-ZP source OUTSIDE destination DMZ
 
 ---
 
-<a id="s06"></a>
-
 ## 🌐 06 · Failure tests and counters
 
 ![Section](https://img.shields.io/badge/Hacked%20DMZ%20%C2%B7%20Policy%20Removal%20%C2%B7%20Counters-F08C00?style=for-the-badge)
@@ -308,8 +282,6 @@ zone-pair security OUT-TO-DMZ-ZP source OUTSIDE destination DMZ
 
 ---
 
-<a id="s07"></a>
-
 ## 🧰 07 · Troubleshooting matrix
 
 ![Section](https://img.shields.io/badge/Symptoms%20%C2%B7%20Causes%20%C2%B7%20Fixes-57606A?style=for-the-badge)
@@ -325,8 +297,6 @@ zone-pair security OUT-TO-DMZ-ZP source OUTSIDE destination DMZ
 | Ping to DMZ fails but web works | Policy allows only HTTP and HTTPS to the DMZ | Pinged and browsed from Staff-PC-2 and from the attacker | Web works, ping drops | Fig 12, 14 |
 
 ---
-
-<a id="s08"></a>
 
 ## 📝 08 · Design decisions and notes
 
@@ -355,8 +325,6 @@ zone-pair security OUT-TO-DMZ-ZP source OUTSIDE destination DMZ
 - A long command can scroll sideways in the router console. `terminal width 200` fixes it.
 
 ---
-
-<a id="s09"></a>
 
 ## 📂 Repository structure
 
@@ -394,8 +362,6 @@ zone-based-firewall-dmz-guest-isolation/
 
 <div align="center">
 
-Built and documented by [@mlungisi707](https://github.com/mlungisi707)
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" width="100%" alt="footer"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:3B1D0A,100:B45309&height=120&section=footer&text=Built%20and%20tested%20by%20Mlungisi&fontSize=22&fontColor=ffffff" width="100%" alt="footer"/>
 
 </div>
