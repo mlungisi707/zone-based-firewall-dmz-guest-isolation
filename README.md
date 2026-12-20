@@ -343,6 +343,10 @@ zone-based-firewall-dmz-guest-isolation/
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:3B1D0A,100:B45309&height=120&section=footer&text=Built%20and%20tested%20by%20Mlungisi&fontSize=22&fontColor=ffffff" width="100%" alt="footer"/>
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:B45309,100:7C2D12&height=180&section=footer&text=Built%20and%20tested%20by%20Mlungisi&fontSize=28&fontColor=ffffff&fontAlignY=58&desc=Network%20Engineer%20%7C%20Johannesburg%2C%20South%20Africa%20%7C%20Zone-Based%20Firewall%20DMZ%20and%20Guest%20Isolation%20Lab&descSize=14&descAlignY=78" width="100%" alt="footer banner"/>
+
+</div>
 
 </div>
