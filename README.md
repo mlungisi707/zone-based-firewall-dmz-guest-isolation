@@ -336,26 +336,7 @@ zone-based-firewall-dmz-guest-isolation/
 │   ├── core-switch.txt
 │   ├── outside-switch.txt
 │   └── linux-hosts.md
-└── images/
-    ├── 01-topology.png
-    ├── 02-switch-trunk-encapsulation-quirk.png
-    ├── 03-core-switch-vlans-and-trunk.png
-    ├── 04-router-interfaces-up.png
-    ├── 05-before-staff-reaches-everything.png
-    ├── 06-before-attacker-reaches-staff-and-dmz.png
-    ├── 07-zones-and-members.png
-    ├── 08-after-zones-staff-blocked-to-outside.png
-    ├── 09-after-zones-attacker-blocked-to-staff.png
-    ├── 10-before-policy-web-blocked.png
-    ├── 11-four-zone-pairs.png
-    ├── 12-staff-web-and-ping-allowed.png
-    ├── 13-guest-web-only.png
-    ├── 14-attacker-dmz-web-only.png
-    ├── 15-dmz-server-log-sources.png
-    ├── 16-compromised-dmz-blocked.png
-    ├── 17-policy-removed-then-restored.png
-    ├── 18-router-drop-and-inspect-counters.png
-    └── 19-staff-to-outside-policy-counters.png
+└── images/ 19 numbered evidence pictures
 ```
 
 ---
