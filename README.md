@@ -2,12 +2,12 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:B45309,100:3B1D0A&height=230&section=header&text=ZONE-BASED%20FIREWALL&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=ROUTER-ON-A-STICK%20%C2%B7%20DMZ%20%C2%B7%20GUEST%20ISOLATION%20%C2%B7%20DROP%20COUNTERS&descSize=20&descAlignY=60" width="100%" alt="banner"/>
 
-![Platform](https://img.shields.io/badge/Platform-Cisco%20Modeling%20Labs-0A66C2?style=for-the-badge)
-![Firewall](https://img.shields.io/badge/Firewall-Zone--Based%20Inspect-D73A49?style=for-the-badge)
-![Segmentation](https://img.shields.io/badge/Segmentation-4%20Zones%20%2B%20VLANs-2EA44F?style=for-the-badge)
-![DMZ](https://img.shields.io/badge/DMZ-Web%20Only-8957E5?style=for-the-badge)
-![Design](https://img.shields.io/badge/Design-Router--on--a--Stick-F08C00?style=for-the-badge)
-![Evidence](https://img.shields.io/badge/Evidence-19%20Screenshots-1F6FEB?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Cisco%20Modeling%20Labs-B45309?style=for-the-badge)
+![Firewall](https://img.shields.io/badge/Firewall-Zone--Based%20Inspect-9A3412?style=for-the-badge)
+![Segmentation](https://img.shields.io/badge/Segmentation-4%20Zones%20%2B%20VLANs-92400E?style=for-the-badge)
+![DMZ](https://img.shields.io/badge/DMZ-Web%20Only-78350F?style=for-the-badge)
+![Design](https://img.shields.io/badge/Design-Router--on--a--Stick-D97706?style=for-the-badge)
+![Evidence](https://img.shields.io/badge/Evidence-19%20Screenshots-57534E?style=for-the-badge)
 
 **A Cisco IOS zone-based firewall that protects Staff, DMZ and Guest zones from the Outside, with every allowed flow and every blocked flow backed by a screenshot.**
 
@@ -31,7 +31,7 @@
 
 ## 🧭 01 · Network design
 
-![Section](https://img.shields.io/badge/Four%20Zones%20%C2%B7%20Router--on--a--Stick%20%C2%B7%20Linux%20Hosts-0A66C2?style=for-the-badge)
+![Section](https://img.shields.io/badge/Four%20Zones%20%C2%B7%20Router--on--a--Stick%20%C2%B7%20Linux%20Hosts-B45309?style=for-the-badge)
 
 **What it is.** One IOSv router (`ZBF-Edge-FW`) is the firewall. One trunk (G0/1) carries the Staff, DMZ and Guest VLANs from `Core-Switch`. A separate physical port (G0/0) connects the Outside network, where a web server (`Internet-Sim`) and an attacker (`External-Attacker`) live. The end devices are Linux nodes.
 
@@ -82,7 +82,7 @@
 
 ## 🧱 02 · Foundation: VLANs, trunk and router
 
-![Section](https://img.shields.io/badge/VLANs%20%C2%B7%20802.1Q%20Trunk%20%C2%B7%20Sub--interfaces-0E8A6D?style=for-the-badge)
+![Section](https://img.shields.io/badge/VLANs%20%C2%B7%20802.1Q%20Trunk%20%C2%B7%20Sub--interfaces-92400E?style=for-the-badge)
 
 **What it is.** The base network with no firewall yet. Core-Switch holds the three VLANs and one trunk. The router has one sub-interface per VLAN and acts as the default gateway for each. This is the **before** state.
 
@@ -117,7 +117,7 @@
 
 ## 🚧 03 · Security zones and default deny
 
-![Section](https://img.shields.io/badge/Zones%20%C2%B7%20Default%20Deny%20%C2%B7%20Self%20Zone-2EA44F?style=for-the-badge)
+![Section](https://img.shields.io/badge/Zones%20%C2%B7%20Default%20Deny%20%C2%B7%20Self%20Zone-C2410C?style=for-the-badge)
 
 **What it is.** A zone is a named group of interfaces. Once an interface joins a zone, traffic between different zones is dropped unless a zone-pair policy allows it. This section adds the zones and nothing else.
 
@@ -165,7 +165,7 @@ interface GigabitEthernet0/0
 
 ## 🔎 04 · Policies for Staff and Guest
 
-![Section](https://img.shields.io/badge/Class--maps%20%C2%B7%20Policy--maps%20%C2%B7%20Zone--pairs-8957E5?style=for-the-badge)
+![Section](https://img.shields.io/badge/Class--maps%20%C2%B7%20Policy--maps%20%C2%B7%20Zone--pairs-78350F?style=for-the-badge)
 
 **What it is.** A class-map says which traffic to match, a policy-map says what to do with it, and a zone-pair binds the policy to one direction between two zones. `inspect` makes the firewall stateful: it tracks the session and lets the reply back in automatically.
 
@@ -227,7 +227,7 @@ zone-pair security GUEST-TO-OUT-ZP source GUEST destination OUTSIDE
 
 ## 🛡️ 05 · Outside to DMZ and the attacker test
 
-![Section](https://img.shields.io/badge/DMZ%20%C2%B7%20Web%20Only%20%C2%B7%20Attacker%20Test-D73A49?style=for-the-badge)
+![Section](https://img.shields.io/badge/DMZ%20%C2%B7%20Web%20Only%20%C2%B7%20Attacker%20Test-9A3412?style=for-the-badge)
 
 **What it is.** The DMZ web server must be reachable from the Outside, but only for web traffic. The attacker should open the page and nothing more.
 
@@ -256,7 +256,7 @@ zone-pair security OUT-TO-DMZ-ZP source OUTSIDE destination DMZ
 
 ## 🌐 06 · Failure tests and counters
 
-![Section](https://img.shields.io/badge/Hacked%20DMZ%20%C2%B7%20Policy%20Removal%20%C2%B7%20Counters-F08C00?style=for-the-badge)
+![Section](https://img.shields.io/badge/Hacked%20DMZ%20%C2%B7%20Policy%20Removal%20%C2%B7%20Counters-D97706?style=for-the-badge)
 
 **What it is.** Tests that try to break the design on purpose, then read the router's counters.
 
@@ -284,7 +284,7 @@ zone-pair security OUT-TO-DMZ-ZP source OUTSIDE destination DMZ
 
 ## 🧰 07 · Troubleshooting matrix
 
-![Section](https://img.shields.io/badge/Symptoms%20%C2%B7%20Causes%20%C2%B7%20Fixes-57606A?style=for-the-badge)
+![Section](https://img.shields.io/badge/Symptoms%20%C2%B7%20Causes%20%C2%B7%20Fixes-57534E?style=for-the-badge)
 
 | Symptom | Likely cause | How it was tested | Result | Evidence |
 |---|---|---|---|---|
@@ -300,7 +300,7 @@ zone-pair security OUT-TO-DMZ-ZP source OUTSIDE destination DMZ
 
 ## 📝 08 · Design decisions and notes
 
-![Section](https://img.shields.io/badge/Decisions%20%C2%B7%20Limits%20%C2%B7%20Simulator%20Notes-0969DA?style=for-the-badge)
+![Section](https://img.shields.io/badge/Decisions%20%C2%B7%20Limits%20%C2%B7%20Simulator%20Notes-B45309?style=for-the-badge)
 
 **Design decisions**
 
@@ -328,7 +328,7 @@ zone-pair security OUT-TO-DMZ-ZP source OUTSIDE destination DMZ
 
 ## 📂 09 · Repository structure
 
-![Section](https://img.shields.io/badge/Files%20%C2%B7%20Configs%20%C2%B7%20Images-0969DA?style=for-the-badge)
+![Section](https://img.shields.io/badge/Files%20%C2%B7%20Configs%20%C2%B7%20Images-78350F?style=for-the-badge)
 
 ```text
 zone-based-firewall-dmz-guest-isolation/
